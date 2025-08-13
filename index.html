@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tramas escucha a víctimas de violencia A.C. - Instrumento [VACCS]</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts for modern look -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
+  <!-- Material Icons for accents -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #e2eafc 0%, #f7f7fa 100%);
+      color: #222;
+      min-height: 100vh;
+    }
+    .container {
+      margin: 0 auto;
+      max-width: 740px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(44,62,80,0.11), 0 1.5px 10px rgba(44,62,80,0.06);
+      padding: 2.5rem 2rem 2rem 2rem;
+      margin-top: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .container:before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -60px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, #b7eaff 0%, #e2eafc 80%);
+      opacity: 0.28;
+      z-index: 0;
+      border-radius: 50%;
+    }
+    .org-title {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #2269a6;
+      margin-bottom: 0.25rem;
+      margin-top: 0.3rem;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 #e2eafc;
+    }
+    .instrumento-title {
+      text-align: center;
+      font-size: 1.13rem;
+      font-weight: 700;
+      color: #268e9d;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+    .vinculo-title {
+      text-align: center;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #155a6d;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.01em;
+    }
+    h1 {
+      color: #2269a6;
+      font-size: 2.1rem;
+      margin-bottom: 1.25rem;
+      font-weight: 800;
+      text-shadow: 0 1px 0 #e2eafc;
+      letter-spacing: 0.01em;
+      text-align: center;
+      display: none;
+    }
+    h2 {
+      color: #268e9d;
+      margin-bottom: 0.85rem;
+      margin-top: 1.5rem;
+      font-weight: 700;
+      font-size: 1.18rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+    h2 .material-icons {
+      font-size: 1.28em;
+      vertical-align: middle;
+      color: #268e9d;
+      opacity: 0.75;
+    }
+    .section {
+      margin-top: 2.2rem;
+      border-top: 1.5px solid #e2eafc;
+      padding-top: 1.3rem;
+      background: linear-gradient(90deg, #f3fbff 60%, #fff 100%);
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(44,62,80,0.03);
+      margin-bottom: 1.6rem;
+    }
+    .form-group {
+      margin-bottom: 1.38rem;
+      position: relative;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #1c375c;
+      letter-spacing: 0.01em;
+      font-size: 1.04rem;
+      transition: color 0.17s;
+    }
+    .form-group:focus-within label {
+      color: #2269a6;
+    }
+    .example-text {
+      color: #5bb3c6;
+      font-size: 0.97em;
+      margin-bottom: 0.18em;
+      margin-top: 0.13em;
+      display: block;
+      font-style: italic;
+      transition: color 0.2s;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid #b8c6db;
+      border-radius: 9px;
+      margin-bottom: 0.12rem;
+      font-size: 1.07rem;
+      box-sizing: border-box;
+      outline: none;
+      background: #fafdff;
+      transition: border 0.18s, box-shadow 0.18s;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border: 1.7px solid #3caec9;
+      box-shadow: 0 0 0 2px #daf1fc;
+      background: #fff;
+    }
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    select {
+      cursor: pointer;
+    }
+    .radio-label {
+      display: inline-block;
+      padding-right: 1.2rem;
+      font-weight: 400;
+      font-size: 1.02rem;
+      margin-bottom: 0.12rem;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      line-height: 1.3;
+      transition: color 0.15s;
+    }
+    .radio-label input[type="radio"] {
+      accent-color: #49b3d1;
+      vertical-align: middle;
+      margin-right: 0.32em;
+      transform: scale(1.09);
+      cursor: pointer;
+    }
+    .role-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .role-list label {
+      font-weight: 400;
+      padding-right: 1.3rem;
+    }
+    /* Buttons */
+    button {
+      background: linear-gradient(90deg, #268e9d 60%, #49b3d1 100%);
+      color: #fff;
+      padding: 0.85rem 1.8rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.18rem;
+      margin-right: 0.5rem;
+      box-shadow: 0 2px 8px rgba(44,62,80,0.07);
+      transition: background 0.18s, box-shadow 0.14s, transform 0.11s;
+      letter-spacing: 0.01em;
+      outline: none;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    button:hover, button:focus {
+      background: linear-gradient(90deg, #268e9d 55%, #1ec6d9 100%);
+      box-shadow: 0 4px 16px rgba(44,62,80,0.13);
+    }
+    .export-btn {
+      float: right;
+      background: linear-gradient(90deg, #49b3d1 70%, #91f2ff 100%);
+      color: #155a6d;
+      font-weight: 700;
+      box-shadow: 0 2px 7px rgba(44,62,80,0.05);
+    }
+    .export-btn:hover, .export-btn:focus {
+      background: linear-gradient(90deg, #30b6de 60%, #bef6fb 100%);
+      color: #0f4251;
+    }
+    /* Animations for focus */
+    input:focus, textarea:focus, select:focus {
+      animation: focusAnim 0.2s;
+    }
+    @keyframes focusAnim {
+      from { box-shadow: 0 0 0 0 #daf1fc; }
+      to { box-shadow: 0 0 0 2px #daf1fc; }
+    }
+    /* Responsive design */
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.3rem 0.5rem 1.3rem 0.5rem;
+      }
+      h1 {
+        font-size: 1.33rem;
+      }
+      .org-title, .instrumento-title, .vinculo-title {
+        font-size: 1rem;
+      }
+      h2 {
+        font-size: 1rem;
+      }
+      button, .export-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.6rem;
+        float: none;
+      }
+    }
+    /* Interactive hover for sections */
+    .section:hover {
+      background: linear-gradient(90deg, #e6faff 80%, #fff 100%);
+      box-shadow: 0 2px 6px rgba(44,62,80,0.07);
+      border-top-color: #b0e7f6;
+    }
+    /* Animated icon on section title */
+    .section h2 .material-icons {
+      transition: transform 0.23s, color 0.23s;
+    }
+    .section:hover h2 .material-icons {
+      color: #30b6de;
+      transform: scale(1.22) rotate(-8deg);
+    }
+    /* Subtle transition for example text and labels */
+    .form-group:focus-within .example-text {
+      color: #26a69a;
+    }
+    .form-group:focus-within label {
+      color: #2269a6;
+    }
+    .footer-autor {
+      margin-top: 2.4rem;
+      text-align: center;
+      font-size: 1.01rem;
+      color: #2269a6;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, #ecfaff 80%, #f7f7fa 100%);
+      padding: 1.1em 0 0.6em 0;
+      border-radius: 11px;
+      box-shadow: 0 1px 8px rgba(44,62,80,0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="org-title">Tramas escucha a víctimas de violencia A.C.</div>
+    <div class="instrumento-title">Instrumento [VACCS]</div>
+    <div class="vinculo-title">Vínculo-Afectividad-Construcción Social de Significados</div>
+    <form id="instrumentoForm" autocomplete="on">
+      <!-- Información del operador -->
+      <div class="section">
+        <h2><span class="material-icons">badge</span>Datos del Operador/Observador</h2>
+        <div class="form-group">
+          <label for="nombreOperador">Nombre completo</label>
+          <span class="example-text">Ejemplo: María Gómez Pérez</span>
+          <input type="text" id="nombreOperador" name="nombreOperador" required placeholder="Ejemplo: Juan García López">
+        </div>
+        <div class="form-group">
+          <label for="rolOperador">Rol en la intervención</label>
+          <span class="example-text">Ejemplo: Si eres quien facilita el taller, selecciona “Tallerista”</span>
+          <select id="rolOperador" name="rolOperador" required>
+            <option value="">Selecciona una opción</option>
+            <option value="tallerista">Tallerista (Ejemplo: Quien dirige actividades grupales)</option>
+            <option value="clínico">Clínico (Ejemplo: Psicólogo, terapeuta)</option>
+            <option value="administrativo">Administrativo (Ejemplo: Encargado de logística)</option>
+            <option value="ponente">Ponente (Ejemplo: Invitado para una charla específica)</option>
+            <option value="otro">Otro (Ejemplo: Observador externo, voluntario)</option>
+          </select>
+        </div>
+        <div class="form-group" id="otroRolGroup" style="display:none;">
+          <label for="otroRol">Especifique otro rol</label>
+          <span class="example-text">Ejemplo: Coordinador de voluntarios</span>
+          <input type="text" id="otroRol" name="otroRol" placeholder="Ejemplo: Facilitador de dinámicas">
+        </div>
+        <div class="form-group">
+          <label for="fecha">Fecha</label>
+          <span class="example-text">Ejemplo: 2025-08-13</span>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+      </div>
+
+      <!-- TEORÍA DE GRUPOS -->
+      <div class="section">
+        <h2><span class="material-icons">diversity_3</span>Dimensiones Basadas en Teoría de Grupos</h2>
+        <div class="form-group">
+          <label>1. ¿Cómo describiría la cohesión del grupo?</label>
+          <span class="example-text">Ejemplo: “Muy alta” si todos colaboran activamente; “Muy baja” si hay aislamiento.</span>
+          <span class="radio-label"><input type="radio" name="cohesion" value="Muy baja" required> Muy baja (Ejemplo: Participantes dispersos, poca interacción)</span>
+          <span class="radio-label"><input type="radio" name="cohesion" value="Baja"> Baja (Ejemplo: Algunos intentos de colaboración, pero poco éxito)</span>
+          <span class="radio-label"><input type="radio" name="cohesion" value="Media"> Media (Ejemplo: Grupo con momentos de unión y otros de dispersión)</span>
+          <span class="radio-label"><input type="radio" name="cohesion" value="Alta"> Alta (Ejemplo: Colaboración frecuente, buena comunicación)</span>
+          <span class="radio-label"><input type="radio" name="cohesion" value="Muy alta"> Muy alta (Ejemplo: Todos participan y se apoyan mutuamente)</span>
+        </div>
+        <div class="form-group">
+          <label for="liderazgo">2. ¿Quién asumió roles de liderazgo? (Describa)</label>
+          <span class="example-text">Ejemplo: “Pedro organizó las actividades y motivó al grupo a participar”.</span>
+          <textarea id="liderazgo" name="liderazgo" placeholder="Ejemplo: Ana tomó la iniciativa al proponer dinámicas y resolver conflictos."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="normas">3. ¿Qué normas (explícitas o implícitas) notó en el grupo?</label>
+          <span class="example-text">Ejemplo: “Se respeta el turno de palabra”, “No se permiten teléfonos durante la sesión”.</span>
+          <textarea id="normas" name="normas" placeholder="Ejemplo: Todos esperan su turno para hablar y se dirigen con respeto."></textarea>
+        </div>
+      </div>
+
+      <!-- TEORÍA DEL VÍNCULO -->
+      <div class="section">
+        <h2><span class="material-icons">favorite</span>Dimensiones Basadas en Teoría del Vínculo</h2>
+        <div class="form-group">
+          <label>4. Nivel de confianza entre los participantes:</label>
+          <span class="example-text">Ejemplo: “Alta” si se comparten experiencias personales; “Baja” si hay desconfianza o reservas.</span>
+          <span class="radio-label"><input type="radio" name="confianza" value="Muy baja" required> Muy baja (Ejemplo: No se comparten experiencias, ambiente tenso)</span>
+          <span class="radio-label"><input type="radio" name="confianza" value="Baja"> Baja (Ejemplo: Hay cierta reserva para compartir opiniones)</span>
+          <span class="radio-label"><input type="radio" name="confianza" value="Media"> Media (Ejemplo: Algunos confían entre sí, otros son reservados)</span>
+          <span class="radio-label"><input type="radio" name="confianza" value="Alta"> Alta (Ejemplo: Participantes comparten vivencias personales)</span>
+          <span class="radio-label"><input type="radio" name="confianza" value="Muy alta"> Muy alta (Ejemplo: Todos se sienten cómodos compartiendo información personal)</span>
+        </div>
+        <div class="form-group">
+          <label for="apoyo">5. Ejemplos de apoyo emocional o instrumental observados:</label>
+          <span class="example-text">Ejemplo: “Alguien consoló a un compañero que estaba triste”; “Se prestaron materiales entre sí”.</span>
+          <textarea id="apoyo" name="apoyo" placeholder="Ejemplo: Mariana ofreció ayuda a Jorge con su tarea y lo animó cuando se sintió frustrado."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="conflictos">6. ¿Se detectaron vínculos conflictivos? ¿Cómo se manifestaron?</label>
+          <span class="example-text">Ejemplo: “Dos participantes discutieron durante una actividad grupal”.</span>
+          <textarea id="conflictos" name="conflictos" placeholder="Ejemplo: Se notó tensión entre Laura y Pablo por desacuerdos en la toma de decisiones."></textarea>
+        </div>
+      </div>
+
+      <!-- SOCIAL NETWORK (RED SOCIAL) -->
+      <div class="section">
+        <h2><span class="material-icons">hub</span>Dimensiones Basadas en Social Network</h2>
+        <div class="form-group">
+          <label>7. ¿Quiénes son los participantes más centrales en la red de interacción?</label>
+          <span class="example-text">Ejemplo: “Luis y Sofía, porque todos los buscan para resolver dudas”.</span>
+          <textarea id="centrales" name="centrales" placeholder="Ejemplo: Ana y Ricardo, ya que los demás los consultan constantemente."></textarea>
+        </div>
+        <div class="form-group">
+          <label>8. ¿Se detectaron subgrupos o clusters? (Describa)</label>
+          <span class="example-text">Ejemplo: “Se formó un grupo de tres personas que trabajaron siempre juntos”.</span>
+          <textarea id="clusters" name="clusters" placeholder="Ejemplo: Tres participantes prefirieron trabajar juntos y se aislaron del resto."></textarea>
+        </div>
+        <div class="form-group">
+          <label>9. ¿Hay participantes aislados? ¿Quiénes?</label>
+          <span class="example-text">Ejemplo: “Juan se mantuvo al margen y no participó en las actividades grupales”.</span>
+          <textarea id="aislados" name="aislados" placeholder="Ejemplo: Pedro prefirió sentarse solo y no interactuó con los demás."></textarea>
+        </div>
+      </div>
+
+      <!-- Opinión global y observaciones -->
+      <div class="section">
+        <h2><span class="material-icons">emoji_objects</span>Observaciones Generales y Evaluación Final</h2>
+        <div class="form-group">
+          <label for="resumen">10. Resuma los aspectos más relevantes observados:</label>
+          <span class="example-text">Ejemplo: “El grupo mostró gran disposición para trabajar en equipo, aunque hubo algunos desacuerdos menores”.</span>
+          <textarea id="resumen" name="resumen" placeholder="Ejemplo: Se observó buena participación general y apertura al diálogo."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="sugerencias">11. Sugerencias para mejorar la dinámica grupal:</label>
+          <span class="example-text">Ejemplo: “Fomentar actividades para integrar a los participantes aislados”.</span>
+          <textarea id="sugerencias" name="sugerencias" placeholder="Ejemplo: Realizar una dinámica de integración al inicio de cada sesión."></textarea>
+        </div>
+      </div>
+      <button type="submit"><span class="material-icons" style="vertical-align:middle;font-size:1.1em;">check_circle</span> Enviar</button>
+      <button type="button" class="export-btn" id="exportPDF"><span class="material-icons" style="vertical-align:middle;font-size:1.1em;">download</span> Exportar a PDF</button>
+    </form>
+    <div class="footer-autor">
+      Propuesta de Instrumento de recolección cualitativa diseñado por Psic. R. Josafat Acosta García.
+    </div>
+  </div>
+
+  <!-- jsPDF CDN for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    // Mostrar campo 'otro rol'
+    document.getElementById('rolOperador').addEventListener('change', function() {
+      document.getElementById('otroRolGroup').style.display =
+        this.value === 'otro' ? 'block' : 'none';
+    });
+
+    // Recolectar respuestas y mostrar alerta de éxito
+    document.getElementById('instrumentoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Animación visual de éxito
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.innerHTML = '<span class="material-icons" style="vertical-align:middle;font-size:1.1em;">check_circle</span> ¡Enviado!';
+      btn.style.background = "linear-gradient(90deg, #34d399 60%, #6ee7b7 100%)";
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-icons" style="vertical-align:middle;font-size:1.1em;">check_circle</span> Enviar';
+        btn.style.background = "";
+      }, 1900);
+      alert('¡Respuestas guardadas localmente! (Use "Exportar a PDF" para descargar el instrumento con las respuestas).');
+    });
+
+    // Exportar a PDF con salto de página automático
+    document.getElementById('exportPDF').addEventListener('click', function() {
+      const form = document.getElementById('instrumentoForm');
+      const data = new FormData(form);
+      let output = '';
+      output += 'Tramas escucha a víctimas de violencia A.C.\n';
+      output += 'Instrumento [VACCS]\n';
+      output += 'Vínculo-Afectividad-Construcción Social de Significados\n\n';
+      output += '--- DATOS DEL OPERADOR ---\n';
+      output += 'Nombre: ' + (data.get('nombreOperador') || '') + '\n';
+      output += 'Rol: ' + (data.get('rolOperador') === 'otro' ? (data.get('otroRol') || 'Otro') : (data.get('rolOperador') || '')) + '\n';
+      output += 'Fecha: ' + (data.get('fecha') || '') + '\n\n';
+
+      output += '--- TEORÍA DE GRUPOS ---\n';
+      output += '1. Cohesión grupal: ' + (data.get('cohesion') || '') + '\n';
+      output += '2. Roles de liderazgo: ' + (data.get('liderazgo') || '') + '\n';
+      output += '3. Normas grupales: ' + (data.get('normas') || '') + '\n\n';
+
+      output += '--- TEORÍA DEL VÍNCULO ---\n';
+      output += '4. Confianza: ' + (data.get('confianza') || '') + '\n';
+      output += '5. Apoyo observado: ' + (data.get('apoyo') || '') + '\n';
+      output += '6. Vínculos conflictivos: ' + (data.get('conflictos') || '') + '\n\n';
+
+      output += '--- SOCIAL NETWORK ---\n';
+      output += '7. Participantes centrales: ' + (data.get('centrales') || '') + '\n';
+      output += '8. Clusters/subgrupos: ' + (data.get('clusters') || '') + '\n';
+      output += '9. Participantes aislados: ' + (data.get('aislados') || '') + '\n\n';
+
+      output += '--- OBSERVACIONES Y SUGERENCIAS ---\n';
+      output += '10. Resumen: ' + (data.get('resumen') || '') + '\n';
+      output += '11. Sugerencias: ' + (data.get('sugerencias') || '') + '\n\n';
+
+      output += 'Propuesta de Instrumento de recolección cualitativa diseñado por Psic. R. Josafat Acosta García.\n';
+
+      // Usar jsPDF para exportar con saltos de página automáticos
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "pt",
+        format: "a4"
+      });
+
+      const marginLeft = 40;
+      const marginTop = 50;
+      const lines = doc.splitTextToSize(output, 550);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(12);
+
+      let y = marginTop;
+      const lineHeight = 16;
+
+      for (let i = 0; i < lines.length; i++) {
+        if (y + lineHeight > doc.internal.pageSize.height - 40) {
+          doc.addPage();
+          y = marginTop;
+        }
+        doc.text(lines[i], marginLeft, y);
+        y += lineHeight;
+      }
+
+      const fechaHoy = new Date().toISOString().slice(0,10);
+      doc.save(`Instrumento_Grupo_Vinculo_Red_${fechaHoy}.pdf`);
+    });
+  </script>
+</body>
+</html>
